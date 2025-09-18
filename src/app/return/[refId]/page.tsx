@@ -41,6 +41,8 @@ export default function ReturnPage({ params }: { params: { refId: string } }) {
     id: '',
   });
 
+  const [formattedIssueDate, setFormattedIssueDate] = useState('');
+
   useEffect(() => {
     if (request) {
       const initialCheckedState = request.components.reduce((acc, comp) => {
@@ -48,6 +50,9 @@ export default function ReturnPage({ params }: { params: { refId: string } }) {
         return acc;
       }, {} as Record<string, boolean>);
       setCheckedItems(initialCheckedState);
+      if (request.issueDate) {
+        setFormattedIssueDate(format(new Date(request.issueDate), 'dd/MM/yyyy p'));
+      }
     }
   }, [request]);
 
@@ -131,7 +136,7 @@ export default function ReturnPage({ params }: { params: { refId: string } }) {
               </p>
               <p>
                 <strong>Issue Date:</strong>{' '}
-                {request.issueDate ? format(new Date(request.issueDate), 'dd/MM/yyyy p') : 'N/A'}
+                {formattedIssueDate || 'N/A'}
               </p>
             </div>
             <div className="space-y-2">
