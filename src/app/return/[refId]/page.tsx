@@ -22,9 +22,10 @@ import { format } from 'date-fns';
 export default function ReturnPage({ params }: { params: { refId: string } }) {
   const { toast } = useToast();
   // We find a copy to avoid mutating the original mock data
-  const request = JSON.parse(
-    JSON.stringify(requests.find((r) => r.refId === params.refId) || null)
-  ) as StudentRequest | null;
+  const request = useMemo(() => {
+    const req = requests.find((r) => r.refId === params.refId);
+    return req ? (JSON.parse(JSON.stringify(req)) as StudentRequest) : null;
+  }, [params.refId]);
 
   // State for local stock management demo
   const [localComponents, setLocalComponents] = useState(components);
