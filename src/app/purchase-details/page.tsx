@@ -14,6 +14,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { purchaseRecords } from '@/lib/data';
+import { format } from 'date-fns';
 
 export default function PurchaseDetailsPage() {
   return (
@@ -37,7 +38,7 @@ export default function PurchaseDetailsPage() {
             {purchaseRecords.map((record) => (
               <TableRow key={record.id}>
                 <TableCell>
-                  {new Date(record.date).toLocaleDateString()}
+                  {format(new Date(record.date), 'dd/MM/yyyy')}
                 </TableCell>
                 <TableCell>{record.componentName}</TableCell>
                 <TableCell>{record.quantityPurchased}</TableCell>

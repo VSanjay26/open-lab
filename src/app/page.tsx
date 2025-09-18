@@ -17,6 +17,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { requests } from '@/lib/data';
 import { Button } from '@/components/ui/button';
+import { format } from 'date-fns';
 
 export default function Home() {
   const pendingRequests = requests.filter((req) => req.status === 'pending');
@@ -52,7 +53,7 @@ export default function Home() {
                   <TableCell>{request.studentName}</TableCell>
                   <TableCell>{request.rollNo}</TableCell>
                   <TableCell>
-                    {new Date(request.submissionDate).toLocaleDateString()}
+                    {format(new Date(request.submissionDate), 'dd/MM/yyyy')}
                   </TableCell>
                   <TableCell>
                     <Badge variant="destructive" className="capitalize">

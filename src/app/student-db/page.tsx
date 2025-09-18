@@ -21,6 +21,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ArrowUpDown } from 'lucide-react';
 import { requests } from '@/lib/data';
+import { format } from 'date-fns';
 
 type SortOrder = 'asc' | 'desc';
 
@@ -103,14 +104,12 @@ export default function StudentDBPage() {
                   </TableCell>
                   <TableCell>
                     {request.issueDate
-                      ? new Date(request.issueDate).toLocaleDateString()
+                      ? format(new Date(request.issueDate), 'dd/MM/yyyy')
                       : 'N/A'}
                   </TableCell>
                   <TableCell>
                     {request.expectedReturnDate
-                      ? new Date(
-                          request.expectedReturnDate
-                        ).toLocaleDateString()
+                      ? format(new Date(request.expectedReturnDate), 'dd/MM/yyyy')
                       : 'N/A'}
                   </TableCell>
                 </TableRow>

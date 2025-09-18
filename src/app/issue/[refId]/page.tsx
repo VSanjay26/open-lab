@@ -9,6 +9,7 @@ import {
 } from '@/components/ui/card';
 import { IssueForm } from './issue-form';
 import { use } from 'react';
+import { format } from 'date-fns';
 
 export default function IssuePage({ params }: { params: Promise<{ refId: string }> }) {
   const { refId } = use(params);
@@ -38,7 +39,7 @@ export default function IssuePage({ params }: { params: Promise<{ refId: string 
             </p>
             <p>
               <strong>Submission Date:</strong>{' '}
-              {new Date(request.submissionDate).toLocaleString()}
+              {format(new Date(request.submissionDate), 'dd/MM/yyyy p')}
             </p>
           </div>
           <div className="space-y-2">

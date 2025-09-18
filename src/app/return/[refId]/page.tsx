@@ -17,6 +17,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Separator } from '@/components/ui/separator';
 import { DamageLogModal } from '@/components/damage-log-modal';
 import { Badge } from '@/components/ui/badge';
+import { format } from 'date-fns';
 
 export default function ReturnPage({ params }: { params: { refId: string } }) {
   const { toast } = useToast();
@@ -130,7 +131,7 @@ export default function ReturnPage({ params }: { params: { refId: string } }) {
               </p>
               <p>
                 <strong>Issue Date:</strong>{' '}
-                {new Date(request.issueDate!).toLocaleString()}
+                {request.issueDate ? format(new Date(request.issueDate), 'dd/MM/yyyy p') : 'N/A'}
               </p>
             </div>
             <div className="space-y-2">
